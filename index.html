@@ -473,9 +473,9 @@
   .t-pct{font-size:10.5px;color:var(--txt-dim);font-weight:600;white-space:normal}
   .ciclo-tbl td{vertical-align:middle}
 
-  .trac-chart{position:relative;height:430px;margin-top:14px}
+  .trac-chart{position:relative;height:500px;margin-top:2px}
   .comp-chart-row .chart-wrap.mid{height:330px}
-  @media(max-width:720px){.trac-chart{height:360px}.comp-chart-row .chart-wrap.mid{height:300px}}
+  @media(max-width:720px){.trac-chart{height:440px}.comp-chart-row .chart-wrap.mid{height:300px}}
 </style>
 </head>
 <body>
@@ -2541,8 +2541,8 @@ function carregarGerencialGviz(silencioso){
 }
 
 /* ======================= GRÁFICOS: paleta sóbria + valores nas colunas ======================= */
-const COR = { fat:'#5d7c99', custo:'#9a6b5f', res:'#6f8f5e', resNeg:'#a85d5d', linha:'#c9b37a', cinza:'#7d8288', cinzaClaro:'#a3a8ad',
-  ocre:'#8a7a5c', alerta:'#b8925a', pe:'#b07a6e', texto:'#e6e8e3', textoSuave:'#a9ada6', grade:'#1f221f' };
+const COR = { fat:'#3d82c4', custo:'#d0674f', res:'#58a845', resNeg:'#d0504f', linha:'#e6b53d', cinza:'#7d8288', cinzaClaro:'#a8adb2',
+  ocre:'#b8924a', alerta:'#e0a23a', pe:'#d97a66', texto:'#e6e8e3', textoSuave:'#a9ada6', grade:'#1f221f' };
 const fR0 = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
 function tetoRedondo(v){if(!(v>0))return 1;const p=Math.pow(10,Math.floor(Math.log10(v)));for(const f of [1,1.2,1.5,2,2.5,3,4,5,6,8,10])if(f*p>=v)return f*p;return 10*p;}
 /* Desenha o valor de cada barra/ponto. Configure por dataset: rotulo:{fmt, modo:'vertical'|'topo'|'dentro', cor} */
@@ -2559,6 +2559,10 @@ const PLUGIN_ROTULOS = { id:'rotulosValor', afterDatasetsDraw(chart){
       const escreve=(x,y,cor,semContorno)=>{if(!semContorno){ctx.lineWidth=3;ctx.lineJoin='round';ctx.strokeStyle='rgba(12,14,12,.85)';ctx.strokeText(txt,x,y);}ctx.fillStyle=cor;ctx.fillText(txt,x,y);};
       if(meta.type==='line'){ctx.textAlign='center';ctx.textBaseline='bottom';escreve(el.x,el.y-8,R.cor||COR.linha);return;}
       const p=el.getProps(['x','y','base','width'],true), alt=Math.abs(p.base-p.y), topo=Math.min(p.y,p.base);
+      if(R.modo==='inclinado'){
+        ctx.save();ctx.translate(p.x-3,topo-5);ctx.rotate(-Math.PI/4);ctx.textAlign='left';ctx.textBaseline='middle';
+        escreve(0,0,R.cor||COR.texto);ctx.restore();return;
+      }
       if(R.modo==='vertical'){
         ctx.save();ctx.translate(p.x,0);ctx.rotate(-Math.PI/2);ctx.textBaseline='middle';
         if(alt>=w+12){ctx.textAlign='right';escreve(-(topo+7),0,'#f4f5f1',true);}
@@ -2575,6 +2579,8 @@ const PLUGIN_ROTULOS = { id:'rotulosValor', afterDatasetsDraw(chart){
   });
   ctx.restore();
 }};
+const PLUGIN_LEGENDA_ESPACO = { id:'legendaEspaco', beforeInit(chart){ const lg=chart.legend; if(!lg||lg._espaco)return; const fit=lg.fit;
+  lg.fit=function(){ fit.call(this); this.height+=(chart.options.plugins.legendaEspaco&&chart.options.plugins.legendaEspaco.px)||18; }; lg._espaco=true; } };
 function optsGrafico(extra){
   const base={responsive:true,maintainAspectRatio:false,layout:{padding:{top:26,right:6,left:2}},
     plugins:{legend:{display:true,position:'top',align:'end',labels:{color:COR.textoSuave,usePointStyle:true,boxHeight:8,font:{family:'Manrope',weight:'600',size:11.5}}},
@@ -2609,21 +2615,25 @@ function renderTracao(){
     <div class="trac-foot">Custo total = GNL + PIS/COFINS + custos fixos e variáveis (faturamento − custo total = resultado líquido, antes do IR/CSLL) · <b>Variação</b> compara ${curto(ult)} com ${pen?curto(pen):'—'}</div>`;
   if(typeof Chart==='undefined')return;
   if(charts.tracao)charts.tracao.destroy();
-  const vR=M.map(rpv), mx=Math.max(...M.map(g=>g.fatTotal)), vmax=Math.max(...vR), vmin=Math.min(...vR);
-  const y1max=vmax*1.06, y1min=y1max-(y1max-Math.min(vmin*0.97,vmax*0.6))/0.26;   // linha fica na faixa de cima, sem cobrir as barras
-  charts.tracao=new Chart($('chTracao'),{type:'bar',plugins:[PLUGIN_ROTULOS],
+  const mx=Math.max(...M.map(g=>g.fatTotal)), vR=M.map(rpv), vmax=Math.max(...vR.filter(x=>x!=null));
+  const rot={modo:'inclinado',tam:11};
+  charts.tracao=new Chart($('chTracao'),{type:'bar',plugins:[PLUGIN_ROTULOS,PLUGIN_LEGENDA_ESPACO],
     data:{labels:M.map(g=>[curto(g),`${g.viagensFaturadas} viagens`]),datasets:[
-      {label:'Faturamento bruto',data:M.map(g=>g.fatTotal),backgroundColor:COR.fat,borderRadius:5,maxBarThickness:46,yAxisID:'y',order:2,rotulo:{fmt:fR0,modo:'vertical',tam:10.5}},
-      {label:'Custo total',data:M.map(custoTot),backgroundColor:COR.custo,borderRadius:5,maxBarThickness:46,yAxisID:'y',order:2,rotulo:{fmt:fR0,modo:'vertical',tam:10.5}},
-      {label:'Resultado líquido',data:M.map(g=>g.resultadoLiquido),backgroundColor:M.map(g=>g.resultadoLiquido<0?COR.resNeg:COR.res),borderRadius:5,maxBarThickness:46,yAxisID:'y',order:2,rotulo:{fmt:fR0,modo:'vertical',tam:10.5}},
-      {label:'Resultado médio por viagem',type:'line',data:vR,borderColor:COR.linha,backgroundColor:COR.linha,pointRadius:4,pointHoverRadius:6,borderWidth:2,tension:.25,yAxisID:'y1',order:1,
-        rotulo:{fmt:v=>fR0(v)+'/viagem',tam:11}}]},
-    options:optsGrafico({scales:{
-      x:{grid:{display:false},ticks:{color:'#e6e8e3',font:{family:'Archivo',weight:'700',size:12.5}}},
-      y:{min:0,max:tetoRedondo(mx*1.42),grid:{color:COR.grade},border:{display:false},ticks:{color:'#8b8f88',font:{size:10.5},callback:v=>'R$ '+(v/1000).toLocaleString('pt-BR')+' mil'}},
-      y1:{position:'right',display:false,min:y1min,max:y1max}},
-      plugins:{legend:{display:true,position:'top',align:'start',labels:{color:COR.textoSuave,usePointStyle:true,boxHeight:8,font:{family:'Manrope',weight:'600',size:12}}},
-        tooltip:{backgroundColor:'#1a1d18',borderColor:'#2c302b',borderWidth:1,padding:10,callbacks:{title:c=>c[0].label.replace(',',' · '),label:c=>' '+c.dataset.label+': '+BRL.format(c.parsed.y)}}}})});
+      {label:'Faturamento bruto',data:M.map(g=>g.fatTotal),backgroundColor:COR.fat,borderRadius:5,maxBarThickness:46,yAxisID:'y',rotulo:{...rot,fmt:fR0,cor:'#93c1ec'}},
+      {label:'Custo total',data:M.map(custoTot),backgroundColor:COR.custo,borderRadius:5,maxBarThickness:46,yAxisID:'y',rotulo:{...rot,fmt:fR0,cor:'#f3a592'}},
+      {label:'Resultado líquido',data:M.map(g=>g.resultadoLiquido),backgroundColor:M.map(g=>g.resultadoLiquido<0?COR.resNeg:COR.res),borderRadius:5,maxBarThickness:46,yAxisID:'y',
+        rotulo:{...rot,fmt:fR0,cor:'#9edb8c'}},
+      {label:'Resultado médio por viagem',type:'line',data:vR,yAxisID:'y1',borderColor:COR.linha,backgroundColor:COR.linha,pointRadius:4.5,pointHoverRadius:6,borderWidth:2.5,tension:.25,
+        rotulo:{fmt:v=>fR0(v)+'/viagem',tam:11,cor:'#f2cc66'}}]},
+    options:optsGrafico({layout:{padding:{top:0,right:70,left:2}},scales:{
+      x:{grid:{display:false},ticks:{color:'#e6e8e3',font:{family:'Archivo',weight:'700',size:12}}},
+      y1:{stack:'faixas',stackWeight:1,offset:true,min:Math.max(0,Math.floor(Math.min(...vR.filter(x=>x!=null))*0.5/100)*100),max:vmax*1.3,grid:{color:COR.grade},border:{display:false},
+        title:{display:true,text:'R$ / viagem',color:'#e6b53d',font:{size:11,weight:'700'}},ticks:{display:false}},
+      y:{stack:'faixas',stackWeight:3.2,min:0,max:tetoRedondo(mx*1.25),grid:{color:COR.grade},border:{display:false},
+        ticks:{color:'#8b8f88',font:{size:10.5},callback:v=>'R$ '+(v/1000).toLocaleString('pt-BR')+' mil'}}},
+      plugins:{legendaEspaco:{px:20},
+        legend:{display:true,position:'top',align:'start',labels:{color:'#d4d7d0',usePointStyle:true,boxHeight:11,boxWidth:11,padding:22,font:{family:'Manrope',weight:'700',size:14}}},
+        tooltip:{backgroundColor:'#1a1d18',borderColor:'#2c302b',borderWidth:1,padding:10,callbacks:{title:c=>c[0].label.split(',').join(' · '),label:c=>' '+c.dataset.label+': '+BRL.format(c.parsed.y)}}}})});
 }
 
 /* ============ CHARTS ============ */
