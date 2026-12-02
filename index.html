@@ -472,6 +472,10 @@
   .t-faixa{font-size:10px;color:var(--txt-dim);font-weight:600;margin-top:1px}
   .t-pct{font-size:10.5px;color:var(--txt-dim);font-weight:600;white-space:normal}
   .ciclo-tbl td{vertical-align:middle}
+
+  .trac-chart{position:relative;height:430px;margin-top:14px}
+  .comp-chart-row .chart-wrap.mid{height:330px}
+  @media(max-width:720px){.trac-chart{height:360px}.comp-chart-row .chart-wrap.mid{height:300px}}
 </style>
 </head>
 <body>
@@ -811,7 +815,7 @@
       </table>
     </div>
     <div class="trac-foot">Barras normalizadas por série · coluna <b>Variação</b> compara ago de 26 com jul de 26 · ago de 26 ainda em andamento</div></div></div>
-  <div class="sec-title reveal v-comp" style="opacity: 1; transform: none;"><span class="bar"></span><h2>Comparativo Mensal</h2><span>evolução dos resultados fechados mês a mês</span></div>
+  <div class="sec-title reveal v-comp" style="opacity: 1; transform: none;"><span class="bar"></span><h2>Comparativo Mensal</h2><span>últimos 3 meses fechados · o histórico completo está no gráfico acima</span></div>
   <div class="panel reveal v-comp" style="padding: 16px; opacity: 1; transform: none;"><div class="tbl-wrap" style="max-height:none"><div id="compContent"><table class="comp-table"><thead><tr><th>Indicador</th><th>Maio/26</th><th>Junho/26</th><th>Julho/26</th><th>Agosto/26</th></tr></thead><tbody>
     <tr class="sec-hd"><td colspan="5">Receita</td></tr><tr class="tot"><td>(+) Faturamento Total CT-e</td><td>R$&nbsp;191.684,00</td><td>R$&nbsp;206.154,32<span class="comp-delta pos">+7,55%</span></td><td>R$&nbsp;225.177,87<span class="comp-delta pos">+9,23%</span></td><td>R$&nbsp;228.971,80<span class="comp-delta pos">+1,68%</span></td></tr><tr class="neg"><td>(−) Combustível GNL</td><td>R$&nbsp;23.104,57</td><td>R$&nbsp;28.682,80<span class="comp-delta neg">+24,14%</span></td><td>R$&nbsp;31.963,70<span class="comp-delta neg">+11,44%</span></td><td>R$&nbsp;28.488,10<span class="comp-delta pos">-10,87%</span></td></tr><tr class="tot"><td>(=) Receita Bruta</td><td>R$&nbsp;168.579,43</td><td>R$&nbsp;177.471,52<span class="comp-delta pos">+5,27%</span></td><td>R$&nbsp;193.214,17<span class="comp-delta pos">+8,87%</span></td><td>R$&nbsp;200.483,70<span class="comp-delta pos">+3,76%</span></td></tr><tr class="neg"><td>(−) Impostos (PIS/COFINS)</td><td>R$&nbsp;15.593,60</td><td>R$&nbsp;16.416,12<span class="comp-delta neg">+5,27%</span></td><td>R$&nbsp;17.872,31<span class="comp-delta neg">+8,87%</span></td><td>R$&nbsp;18.544,74<span class="comp-delta neg">+3,76%</span></td></tr><tr class="tot"><td>(=) Receita Líquida</td><td>R$&nbsp;152.985,83</td><td>R$&nbsp;161.055,41<span class="comp-delta pos">+5,27%</span></td><td>R$&nbsp;175.341,86<span class="comp-delta pos">+8,87%</span></td><td>R$&nbsp;181.938,96<span class="comp-delta pos">+3,76%</span></td></tr><tr><td>% GNL / Faturamento</td><td>12,05%</td><td>13,91%</td><td>14,19%</td><td>12,44%</td></tr>
     <tr class="sec-hd"><td colspan="5">Custos Fixos</td></tr><tr class="neg"><td>(−) Motoristas</td><td>R$&nbsp;24.405,81</td><td>R$&nbsp;24.533,31<span class="comp-delta neg">+0,52%</span></td><td>R$&nbsp;24.405,81<span class="comp-delta pos">-0,52%</span></td><td>R$&nbsp;24.405,81<span class="comp-delta pos">+0%</span></td></tr><tr class="neg"><td>(−) Caminhão (locação)</td><td>R$&nbsp;34.000,00</td><td>R$&nbsp;34.000,00<span class="comp-delta pos">+0%</span></td><td>R$&nbsp;34.000,00<span class="comp-delta pos">+0%</span></td><td>R$&nbsp;34.000,00<span class="comp-delta pos">+0%</span></td></tr><tr class="neg"><td>(−) Carro (deslocamento)</td><td>R$&nbsp;3.021,00</td><td>R$&nbsp;3.021,00<span class="comp-delta pos">+0%</span></td><td>R$&nbsp;3.021,00<span class="comp-delta pos">+0%</span></td><td>R$&nbsp;3.021,00<span class="comp-delta pos">+0%</span></td></tr><tr class="neg"><td>(−) Prestação Tanque</td><td>R$&nbsp;16.155,72</td><td>R$&nbsp;16.155,72<span class="comp-delta pos">+0%</span></td><td>R$&nbsp;16.155,72<span class="comp-delta pos">+0%</span></td><td>R$&nbsp;16.155,72<span class="comp-delta pos">+0%</span></td></tr><tr class="neg"><td>(−) Rastreamento</td><td>R$&nbsp;0,00</td><td>R$&nbsp;0,00</td><td>R$&nbsp;0,00</td><td>R$&nbsp;0,00</td></tr><tr class="neg"><td>(−) Administração</td><td>R$&nbsp;10.173,00</td><td>R$&nbsp;10.173,00<span class="comp-delta pos">+0%</span></td><td>R$&nbsp;10.173,00<span class="comp-delta pos">+0%</span></td><td>R$&nbsp;10.173,00<span class="comp-delta pos">+0%</span></td></tr><tr class="tot"><td>Total Custos Fixos</td><td>R$&nbsp;87.755,53</td><td>R$&nbsp;87.883,03<span class="comp-delta neg">+0,15%</span></td><td>R$&nbsp;87.755,53<span class="comp-delta pos">-0,15%</span></td><td>R$&nbsp;87.755,53<span class="comp-delta pos">+0%</span></td></tr>
@@ -1244,13 +1248,13 @@ const GERENCIAL_MESES = {
   '2026-08':{"periodo":"Agosto/26","anoMes":"2026-08","fatTotal":228971.8,"combustivelGNL":28488.1,"receitaBruta":200483.7,"impostosReceita":18544.74,"receitaLiquida":181938.96,"custoMotoristas":24405.81,"custoCaminhaoLoc":34000.0,"custoCarroLoc":3021.0,"custoTanque":0.0,"custoRastreamento":0.0,"custoAdministracao":10173.0,"custoFixoTotal":71599.81,"custoCombDeslocamento":1009.88,"custoSeguro":2781.14,"seguroRcv":633.54,"seguroRcdc":1073.8,"seguroRctrc":1073.8,"custoManutencao":500.0,"custoPremiacao":6000.0,"custoOutros":0.0,"custoVariavelTotal":10291.02,"custoOperTotal":81890.83,"ebitda":100048.13,"depreciacao":0.0,"resultadoOper":100048.13,"juros":0.0,"resultadoLiquido":100048.13,"resultadoPorCaminhao":50024.06,"qtdCaminhao":2,"viagensFaturadas":60,"volumePetroleo":2830.307,"kmRodados":15513.1,"consumoGnlKg":6727.36,"tempoCiclo":"11:16","obs":{"fatTotal":"Faturamento Total Bruto","combustivelGNL":"Combustível sem impostos","receitaBruta":"Faturamento menos o GNL","receitaLiquida":"Faturamento Bruto menos impostos","custoMotoristas":"RH","custoCaminhaoLoc":"Lenarge","custoCarroLoc":"Locação Mobi","custoTanque":"Pagamento para Fornecedor","custoRastreamento":"Não houve faturamento","custoAdministracao":"Rateio 10% capacidade","custoCombDeslocamento":"Abastecimento carro","custoSeguro":"Total de acordo com Qtd de Viagens","seguroRcv":"Resp. Civil Veícular","seguroRcdc":"Resp. Civil Desaparecimento de Cargas","seguroRctrc":"Resp. Civil do Transp Rodoviário de Carga","custoManutencao":"Borracharia","custoPremiacao":"Meta atingida por 4/4","custoOutros":"Gastos com viagens dos colaboradores"},"requisicoesPetro":62},
   '2026-09':{"periodo":"Setembro/26","anoMes":"2026-09","fatTotal":221276.0,"combustivelGNL":29394.86,"receitaBruta":191881.14,"impostosReceita":17749.01,"receitaLiquida":174132.13,"custoMotoristas":24405.81,"custoCaminhaoLoc":34000.0,"custoCarroLoc":3021.0,"custoTanque":0.0,"custoRastreamento":0.0,"custoAdministracao":10173.0,"custoFixoTotal":71599.81,"custoCombDeslocamento":1007.56,"custoSeguro":2781.14,"seguroRcv":633.54,"seguroRcdc":1073.8,"seguroRctrc":1073.8,"custoManutencao":600.0,"custoPremiacao":5800.0,"custoOutros":0.0,"custoVariavelTotal":10188.7,"custoOperTotal":81788.51,"ebitda":92343.62,"depreciacao":0.0,"resultadoOper":92343.62,"juros":0.0,"resultadoLiquido":92343.62,"resultadoPorCaminhao":46171.81,"qtdCaminhao":2,"viagensFaturadas":58,"volumePetroleo":2735.179,"kmRodados":16442.1,"consumoGnlKg":6949.14,"tempoCiclo":"10:27","obs":{"fatTotal":"Faturamento Total Bruto","combustivelGNL":"Combustível sem impostos","receitaBruta":"Faturamento menos o GNL","receitaLiquida":"Faturamento Bruto menos impostos","custoMotoristas":"RH","custoCaminhaoLoc":"Lenarge","custoCarroLoc":"Locação Mobi","custoTanque":"Pagamento para Fornecedor","custoRastreamento":"Não houve faturamento","custoAdministracao":"Rateio 10% capacidade","custoCombDeslocamento":"Abastecimento carro","custoSeguro":"Total de acordo com Qtd de Viagens","seguroRcv":"Resp. Civil Veícular","seguroRcdc":"Resp. Civil Desaparecimento de Cargas","seguroRctrc":"Resp. Civil do Transp Rodoviário de Carga","custoManutencao":"Borracharia","custoPremiacao":"Meta atingida por 4/4","custoOutros":"Gastos com viagens dos colaboradores"},"requisicoesPetro":60},
   '2026-10':{"periodo":"Outubro/26","anoMes":"2026-10","fatTotal":156261.82,"combustivelGNL":21311.61,"receitaBruta":134950.21,"impostosReceita":12482.89,"receitaLiquida":122467.32,"custoMotoristas":24405.81,"custoCaminhaoLoc":34000.0,"custoCarroLoc":3021.0,"custoTanque":0.0,"custoRastreamento":0.0,"custoAdministracao":10173.0,"custoFixoTotal":71599.81,"custoCombDeslocamento":1344.99,"custoSeguro":2781.14,"seguroRcv":633.54,"seguroRcdc":1073.8,"seguroRctrc":1073.8,"custoManutencao":200.0,"custoPremiacao":4100.0,"custoOutros":0.0,"custoVariavelTotal":8426.13,"custoOperTotal":80025.94,"ebitda":42441.38,"depreciacao":0.0,"resultadoOper":42441.38,"juros":0.0,"resultadoLiquido":42441.38,"resultadoPorCaminhao":21220.69,"qtdCaminhao":2,"viagensFaturadas":41,"volumePetroleo":1931.543,"kmRodados":10586.2,"consumoGnlKg":5038.21,"tempoCiclo":"10:35","obs":{"fatTotal":"Faturamento Total Bruto","combustivelGNL":"Combustível sem impostos","receitaBruta":"Faturamento menos o GNL","receitaLiquida":"Faturamento Bruto menos impostos","custoMotoristas":"RH","custoCaminhaoLoc":"Lenarge","custoCarroLoc":"Locação Mobi","custoTanque":"Pagamento para Fornecedor","custoRastreamento":"Não houve faturamento","custoAdministracao":"Rateio 10% capacidade","custoCombDeslocamento":"Abastecimento carro","custoSeguro":"Total de acordo com Qtd de Viagens","seguroRcv":"Resp. Civil Veícular","seguroRcdc":"Resp. Civil Desaparecimento de Cargas","seguroRctrc":"Resp. Civil do Transp Rodoviário de Carga","custoManutencao":"Borracharia","custoPremiacao":"Meta atingida por 4/4","custoOutros":"Gastos com viagens dos colaboradores"},"requisicoesPetro":62},
-  '2026-11':{"periodo":"Novembro/26","anoMes":"2026-11","fatTotal":160204.57,"combustivelGNL":19660.76,"receitaBruta":140543.81,"impostosReceita":13000.3,"receitaLiquida":127543.51,"custoMotoristas":24405.81,"custoCaminhaoLoc":34000.0,"custoCarroLoc":3021.0,"custoTanque":0.0,"custoRastreamento":0.0,"custoAdministracao":10173.0,"custoFixoTotal":71599.81,"custoCombDeslocamento":1299.35,"custoSeguro":2781.14,"seguroRcv":633.54,"seguroRcdc":1073.8,"seguroRctrc":1073.8,"custoManutencao":600.0,"custoPremiacao":4200.0,"custoOutros":0.0,"custoVariavelTotal":8880.49,"custoOperTotal":80480.3,"ebitda":47063.21,"depreciacao":0.0,"resultadoOper":47063.21,"juros":0.0,"resultadoLiquido":47063.21,"resultadoPorCaminhao":23531.6,"qtdCaminhao":2,"viagensFaturadas":42,"volumePetroleo":1980.28,"kmRodados":7790.5,"consumoGnlKg":4647.93,"tempoCiclo":"12:19","obs":{"fatTotal":"Faturamento Total Bruto","combustivelGNL":"Combustível sem impostos","receitaBruta":"Faturamento menos o GNL","receitaLiquida":"Faturamento Bruto menos impostos","custoMotoristas":"RH","custoCaminhaoLoc":"Lenarge","custoCarroLoc":"Locação Mobi","custoTanque":"Pagamento para Fornecedor","custoRastreamento":"Não houve faturamento","custoAdministracao":"Rateio 10% capacidade","custoCombDeslocamento":"Abastecimento carro","custoSeguro":"Total de acordo com Qtd de Viagens","seguroRcv":"Resp. Civil Veícular","seguroRcdc":"Resp. Civil Desaparecimento de Cargas","seguroRctrc":"Resp. Civil do Transp Rodoviário de Carga","custoManutencao":"Borracharia","custoPremiacao":"Meta atingida por 4/4","custoOutros":"Gastos com viagens dos colaboradores"},"requisicoesPetro":60}
+  '2026-11':{"periodo":"Novembro/26","anoMes":"2026-11","fatTotal":160204.57,"combustivelGNL":19660.76,"receitaBruta":140543.81,"impostosReceita":13000.3,"receitaLiquida":127543.51,"custoMotoristas":24405.81,"custoCaminhaoLoc":34000.0,"custoCarroLoc":3021.0,"custoTanque":0.0,"custoRastreamento":0.0,"custoAdministracao":10173.0,"custoFixoTotal":71599.81,"custoCombDeslocamento":1299.35,"custoSeguro":2781.14,"seguroRcv":633.54,"seguroRcdc":1073.8,"seguroRctrc":1073.8,"custoManutencao":600.0,"custoPremiacao":4200.0,"custoOutros":0.0,"custoVariavelTotal":8880.49,"custoOperTotal":80480.3,"ebitda":47063.21,"depreciacao":0.0,"resultadoOper":47063.21,"juros":0.0,"resultadoLiquido":47063.21,"resultadoPorCaminhao":23531.6,"qtdCaminhao":2,"viagensFaturadas":42,"volumePetroleo":1980.28,"kmRodados":7790.5,"consumoGnlKg":4647.93,"tempoCiclo":"12:46","obs":{"fatTotal":"Faturamento Total Bruto","combustivelGNL":"Combustível sem impostos","receitaBruta":"Faturamento menos o GNL","receitaLiquida":"Faturamento Bruto menos impostos","custoMotoristas":"RH","custoCaminhaoLoc":"Lenarge","custoCarroLoc":"Locação Mobi","custoTanque":"Pagamento para Fornecedor","custoRastreamento":"Não houve faturamento","custoAdministracao":"Rateio 10% capacidade","custoCombDeslocamento":"Abastecimento carro","custoSeguro":"Total de acordo com Qtd de Viagens","seguroRcv":"Resp. Civil Veícular","seguroRcdc":"Resp. Civil Desaparecimento de Cargas","seguroRctrc":"Resp. Civil do Transp Rodoviário de Carga","custoManutencao":"Borracharia","custoPremiacao":"Meta atingida por 4/4","custoOutros":"Gastos com viagens dos colaboradores"},"requisicoesPetro":60}
 };
 
 /* Tempos médios por viagem (minutos) lidos das linhas "Tempos" da aba
    Resultados Gerenciais. Quando um mês tem tempos aqui, eles substituem os
    de TEMPOS_CICLO (que guarda os meses lançados a partir dos relatórios). */
-const TEMPOS_PLANILHA = {"2026-11":{"aguardAbast":5.0,"abastecimento":36.0,"aguardCarreg":24.0,"viagemIda":152.0,"aguardDescarga":21.0,"descarga":94.0,"viagemVolta":234.0,"almoco":60.0,"mecanico":35.0,"petro":0.0,"outras":78.0,"viagens":42,"invalidos":{"carregamento":"0027:"}}};
+const TEMPOS_PLANILHA = {"2026-11":{"aguardAbast":5.0,"abastecimento":36.0,"aguardCarreg":24.0,"carregamento":27.0,"viagemIda":152.0,"aguardDescarga":21.0,"descarga":94.0,"viagemVolta":234.0,"almoco":60.0,"mecanico":35.0,"petro":0.0,"outras":78.0,"viagens":42}};
 
 /* ============ MÊS EM ANDAMENTO (aberto) ==============================
    O mês corrente NÃO é digitado: ele é calculado ao vivo a partir das
@@ -1359,7 +1363,7 @@ let MES_ABERTO = anoMesHoje();
 function atualizarMesAberto(){
   MES_ABERTO=anoMesHoje();
   Object.keys(GERENCIAL_MESES).forEach(k=>{if(GERENCIAL_MESES[k].aberto&&k!==MES_ABERTO)delete GERENCIAL_MESES[k];});
-  GERENCIAL_MESES[MES_ABERTO]=calcMesAberto(MES_ABERTO);
+  if(!GERENCIAL_MESES[MES_ABERTO]||GERENCIAL_MESES[MES_ABERTO].aberto)GERENCIAL_MESES[MES_ABERTO]=calcMesAberto(MES_ABERTO);
 }
 atualizarMesAberto();
 
@@ -1394,6 +1398,9 @@ const CONFIG = {
   SHEET_GID: '1555328701',
   // Alternativa (usada só como reserva se o método acima falhar): URL pública CSV.
   REMOTE_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQu07iklj_r4xxrmVLHxbuTa6g-HewhEfbNpw5lkkzVcjkDD1oui83wRwscQfuE_A/pub?gid=1555328701&single=true&output=csv',
+  // Aba com a DRE, indicadores e tempos (lida pelo nome; se preferir, informe o gid em RG_SHEET_GID).
+  RG_SHEET_NOME: 'Resultados Gerenciais',
+  RG_SHEET_GID: '',
   AUTO_REFRESH_MIN: 60     // intervalo (minutos) entre atualizações automáticas (troque p/ 30 se quiser)
 };
 
@@ -1788,72 +1795,6 @@ function tracVar(atual,ant,vazio){
   return `<span style="color:${cor}">${d>=0?'+':''}${d.toFixed(1).replace('.',',')}%</span>`;
 }
 
-function renderTracao(){
-  const box=$('tracao'); if(!box)return;
-  const base=(RAW&&RAW.length?RAW:INITIAL_DATA);
-  const acc={};
-  base.forEach(r=>{
-    if(!r.data)return;
-    const k=r.data.slice(0,7);
-    const a=acc[k]||(acc[k]={ctes:0,liq:0,frete:0,vol:0,gnl:0});
-    a.ctes++; a.liq+=r.cteLiq||0; a.frete+=r.freteCNB||0; a.vol+=r.petroleo||0; a.gnl+=r.gnlViagem||0;
-  });
-  const keys=Object.keys(acc).sort();
-  if(!keys.length){box.innerHTML='<div class="empty">Sem CT-e na base.</div>';return;}
-  const abertoKey=(typeof MES_ABERTO!=='undefined')?MES_ABERTO:null;
-
-  /* cada série é normalizada pelo seu próprio máximo (como no painel de referência) */
-  const maxLiq=Math.max(...keys.map(k=>acc[k].liq))||1;
-  const maxFre=Math.max(...keys.map(k=>acc[k].frete))||1;
-  const H=190, alt=(v,mx)=>Math.max(6,Math.round(v/mx*H));
-
-  const plot=keys.map(k=>{
-    const a=acc[k], ab=(k===abertoKey);
-    return `<div class="trac-col${ab?' aberto':''}">
-      <div class="trac-bars">
-        <div class="trac-bar a" style="height:${alt(a.liq,maxLiq)}px" title="CT-e líquido — ${BRL.format(a.liq)}"></div>
-        <div class="trac-bar b" style="height:${alt(a.frete,maxFre)}px" title="Frete faturado — ${BRL.format(a.frete)}"></div>
-      </div>
-      <div class="trac-lbl">${tracRotulo(k)}</div>
-      <div class="trac-sub">${a.ctes} CT-e${ab?' · parcial':''}</div>
-    </div>`;
-  }).join('');
-
-  const th=keys.map(k=>`<th>${tracRotulo(k).toUpperCase()}</th>`).join('');
-  const ult=keys[keys.length-1], pen=keys[keys.length-2];
-  function linha(rot,campo,fmt){
-    const tds=keys.map(k=>`<td class="${k===abertoKey?'aberto':''}">${fmt(acc[k][campo])}</td>`).join('');
-    const v=pen?tracVar(acc[ult][campo],acc[pen][campo]):tracVar(null,null);
-    return `<tr><td>${rot}</td>${tds}<td class="var">${v}</td></tr>`;
-  }
-
-  box.innerHTML=`
-    <div class="trac-hd">
-      <div>
-        <div class="trac-eyebrow">Comparação mensal</div>
-        <div class="trac-title">Tração da operação</div>
-      </div>
-      <div class="trac-chip">Base viva</div>
-    </div>
-    <div class="trac-leg">
-      <span><i style="background:linear-gradient(180deg,#cfe45c,#7d9c26)"></i>CT-e líquido</span>
-      <span><i style="background:linear-gradient(180deg,#63cdec,#2683ac)"></i>Frete faturado</span>
-    </div>
-    <div class="trac-plot">${plot}</div>
-    <div class="trac-tbl-wrap">
-      <table class="trac-tbl">
-        <thead><tr><th>Indicador</th>${th}<th>Variação</th></tr></thead>
-        <tbody>
-          ${linha('CT-e líquido','liq',tracMil)}
-          ${linha('Frete faturado','frete',tracMil)}
-          ${linha('Viagens','ctes',v=>`${v}`)}
-          ${linha('Volume m³','vol',v=>NUM.format(v))}
-          ${linha('Custo GNL','gnl',tracMil)}
-        </tbody>
-      </table>
-    </div>
-    <div class="trac-foot">Barras normalizadas por série · coluna <b>Variação</b> compara ${tracRotulo(ult)} com ${pen?tracRotulo(pen):'—'}${abertoKey&&keys.includes(abertoKey)?` · ${tracRotulo(abertoKey)} ainda em andamento`:''}</div>`;
-}
 
 /* =====================================================================
    LANÇAMENTOS MANUAIS — informações que NÃO existem na planilha.
@@ -2298,16 +2239,17 @@ function painelFiscal(g,I){
 }
 
 /* ======================= COMPARATIVO MENSAL ======================= */
+const MESES_COMPARATIVO = 3;   // quantos meses fechados aparecem na tabela e nos gráficos de baixo
 function renderComparativo(){
   let chaves=Object.keys(GERENCIAL_MESES).sort();
   if(!COMPARATIVO_INCLUI_MES_ABERTO) chaves=chaves.filter(k=>!GERENCIAL_MESES[k].aberto);
   if(!chaves.length){if($('compContent'))$('compContent').innerHTML='<div class="empty">Nenhum mês fechado.</div>';return;}
   const meses=chaves.map(k=>GERENCIAL_MESES[k]);
-  const T=agregaMeses(meses);T._meses=meses;
-  const cols=meses.concat([T]);
+  const cols=meses;                                   // todos os meses: a variação do 1º mês visível usa o mês anterior
+  const VIS=Math.max(0,cols.length-MESES_COMPARATIVO), visiveis=cols.slice(VIS);
   const IND=cols.map(indMes);
   const FR=cols.map(frotaMes), MP=cols.map(motoristasPerf), RQ=cols.map(requisicoesMes), FS=cols.map(fiscalMes), TM=cols.map(temposMes);
-  const nCols=cols.length+1;
+  const nCols=visiveis.length+1;
   const brl=fBRL, num=d=>v=>fNUM(v,d), pct=d=>v=>fPct(v,d);
   function delta(cur,prev,menorEhMelhor){
     if(prev==null||!prev||typeof cur!=='number'||!isFinite(cur))return '';
@@ -2319,20 +2261,19 @@ function renderComparativo(){
   function row(lbl,fn,fmt,o){o=o||{};
     const vals=cols.map((g,i)=>fn(g,IND[i],i));
     const tds=vals.map((v,i)=>{
-      const ultimo=i===cols.length-1;
-      if(ultimo&&o.acc===false)return `<td class="acc">—</td>`;
-      if(typeof v==='string')return `<td class="${ultimo?'acc':''}">${v}</td>`;
-      const dl=(!ultimo&&i>0&&o.d!==false)?delta(v,vals[i-1],o.neg):'';
-      return `<td class="${ultimo?'acc':''}">${fmt(v)}${dl}</td>`;
+      if(i<VIS)return '';
+      if(typeof v==='string')return `<td>${v}</td>`;
+      const dl=(i>0&&o.d!==false)?delta(v,vals[i-1],o.neg):'';
+      return `<td>${fmt(v)}${dl}</td>`;
     }).join('');
     return `<tr class="${o.cls||''}"><td>${lbl}${o.nota?`<span class="obs-wrap"><span class="obs-icon">ℹ</span><span class="obs-tip">${o.nota}</span></span>`:''}</td>${tds}</tr>`;
   }
   const sec=t=>`<tr class="sec-hd"><td colspan="${nCols}">${t}</td></tr>`;
   const sub=t=>`<tr class="sub-hd"><td colspan="${nCols}">${t}</td></tr>`;
-  const placas=[...new Set(FR.flatMap(f=>f.lista.map(x=>x.placa)))].sort();
-  const nomes=[...new Set(MP.flatMap(p=>p.map(x=>x.nome)))].sort();
+  const placas=[...new Set(FR.slice(VIS).flatMap(f=>f.lista.map(x=>x.placa)))].sort();
+  const nomes=[...new Set(MP.slice(VIS).flatMap(p=>p.map(x=>x.nome)))].sort();
   const unidades=[['viagem','Por viagem',brl],['km','Por km',v=>v==null?'—':'R$ '+fNUM(v,2)],['m3','Por m³',brl],['barril','Por barril',v=>v==null?'—':'R$ '+fNUM(v,2)]];
-  const thCols=cols.map(g=>`<th class="${g.acumulado?'acc':''}">${g.periodo}</th>`).join('');
+  const thCols=visiveis.map(g=>`<th>${g.periodo}</th>`).join('');
 
   let h=`<table class="comp-table"><thead><tr><th>Indicador</th>${thCols}</tr></thead><tbody>`;
   h+=sec('Resumo para a diretoria');
@@ -2448,41 +2389,241 @@ function renderComparativo(){
 
   h+=sec('Metas e prêmios — motoristas');
   h+=`<tr class="tot"><td colspan="${nCols}" style="font-size:10px;color:var(--txt-dim);font-weight:600;padding:6px 10px">Meta: ${PREMIO_META} viagens/mês · Prêmio: R$${PREMIO_VALOR}/viagem · Caminhão: ≥${PREMIO_MIN_DIAS} dias operando · Maio e Junho/26 com prêmios em valor fixo</td></tr>`;
-  nomes.forEach(nome=>{h+=`<tr><td style="padding-left:14px;font-size:12px">${nome.split(' ').slice(0,3).join(' ')}</td>${cols.map(g=>{if(!g.anoMes)return '<td class="acc">—</td>';const d=motMesDados(g.anoMes)[nome];if(!d)return '<td style="color:var(--txt-dim)">—</td>';return `<td style="line-height:2">${d.metaBadge}<br>${d.premioBadge}</td>`;}).join('')}</tr>`;});
-  h+=row('Prêmios apurados (regra + ajustes)',g=>g.anoMes?premioTotalRegra(g.anoMes):meses.reduce((t,m)=>t+premioTotalRegra(m.anoMes),0),brl,{d:false});
+  nomes.forEach(nome=>{h+=`<tr><td style="padding-left:14px;font-size:12px">${nome.split(' ').slice(0,3).join(' ')}</td>${visiveis.map(g=>{const d=motMesDados(g.anoMes)[nome];if(!d)return '<td style="color:var(--txt-dim)">—</td>';return `<td style="line-height:2">${d.metaBadge}<br>${d.premioBadge}</td>`;}).join('')}</tr>`;});
+  h+=row('Prêmios apurados (regra + ajustes)',g=>premioTotalRegra(g.anoMes),brl,{d:false});
   h+=row('Premiação lançada na DRE',g=>g.custoPremiacao,brl,{d:false});
   h+='</tbody></table>';
   $('compContent').innerHTML=h;
 
-  /* ---------- gráficos ---------- */
+  /* ---------- gráficos (mesmos 3 meses da tabela) ---------- */
   if(typeof Chart==='undefined')return;
-  const hdrs=meses.map(g=>g.periodo), Im=IND.slice(0,meses.length);
-  const tip={backgroundColor:'#1a1d18',borderColor:'#2b3a14',borderWidth:1,titleColor:C.white,bodyColor:C.tick,padding:10};
-  const sx={grid:{display:false},ticks:{color:C.white,font:{family:'Archivo',weight:'700',size:12}}};
-  const sy=cb=>({grid:{color:'#1c1f1c'},ticks:{color:C.tick,font:{family:'Manrope',size:10.5},callback:cb}});
-  const leg={display:true,position:'top',align:'end',labels:{color:C.tick,usePointStyle:true,font:{family:'Manrope',weight:'600',size:11},boxHeight:7}};
-  const kfmt=v=>'R$ '+(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:0})+' mil';
+  const Mv=visiveis, Iv=IND.slice(VIS), hdrs=Mv.map(g=>g.periodo);
   ['compLiq','compFatCusto','compPE','compUnid'].forEach(k=>{if(charts[k])charts[k].destroy();});
-  charts.compLiq=new Chart($('chCompLiq'),{type:'bar',data:{labels:hdrs,datasets:[
-      {label:'Resultado da operação',data:meses.map(g=>g.resultadoLiquido),backgroundColor:meses.map(g=>g.resultadoLiquido<0?'#e06d6d':C.lime),borderRadius:9,maxBarThickness:60,yAxisID:'y',order:2},
-      {label:'Margem EBITDA',data:Im.map(I=>I.margemEbitda*100),type:'line',borderColor:'#c8a020',backgroundColor:'#c8a020',pointRadius:4,yAxisID:'y1',order:1}]},
-    options:{responsive:true,maintainAspectRatio:true,plugins:{legend:leg,tooltip:{...tip,callbacks:{label:c=>c.dataset.yAxisID==='y1'?` Margem EBITDA: ${fNUM(c.parsed.y,1)}%`:' '+BRL.format(c.parsed.y)}}},
-      scales:{x:sx,y:sy(kfmt),y1:{position:'right',grid:{display:false},min:0,ticks:{color:'#c8a020',callback:v=>v+'%'}}}}});
-  charts.compFatCusto=new Chart($('chCompFatCusto'),{type:'bar',data:{labels:hdrs,datasets:[
-      {label:'Faturamento bruto',data:meses.map(g=>g.fatTotal),backgroundColor:C.lime,borderRadius:6,maxBarThickness:30},
-      {label:'GNL + impostos',data:meses.map(g=>g.combustivelGNL+g.impostosReceita),backgroundColor:'#c8a020',borderRadius:6,maxBarThickness:30,stack:'c'},
-      {label:'Custos fixos',data:meses.map(g=>g.custoFixoTotal),backgroundColor:'#5a6b22',borderRadius:6,maxBarThickness:30,stack:'c'},
-      {label:'Custos variáveis',data:meses.map(g=>g.custoVariavelTotal),backgroundColor:'#8a8d88',borderRadius:6,maxBarThickness:30,stack:'c'}]},
-    options:{responsive:true,maintainAspectRatio:true,plugins:{legend:leg,tooltip:{...tip,callbacks:{label:c=>' '+c.dataset.label+': '+BRL.format(c.parsed.y)}}},scales:{x:{...sx,stacked:true},y:{...sy(kfmt),stacked:true}}}});
-  charts.compPE=new Chart($('chCompPE'),{type:'bar',data:{labels:hdrs,datasets:[
-      {label:'Viagens realizadas',data:Im.map(I=>I.v),backgroundColor:Im.map(I=>I.pe!=null&&I.v<I.pe*1.25?'#e2a23b':C.lime),borderRadius:9,maxBarThickness:60,order:2},
-      {label:'Ponto de equilíbrio',data:Im.map(I=>I.pe),type:'line',borderColor:'#e06d6d',backgroundColor:'#e06d6d',borderDash:[5,4],pointRadius:4,order:1}]},
-    options:{responsive:true,maintainAspectRatio:true,plugins:{legend:leg,tooltip:{...tip,callbacks:{label:c=>' '+c.dataset.label+': '+fNUM(c.parsed.y,1)+' viagens'}}},scales:{x:sx,y:{...sy(v=>v),min:0}}}});
-  charts.compUnid=new Chart($('chCompUnid'),{type:'bar',data:{labels:hdrs,datasets:[
-      {label:'Receita líquida / viagem',data:meses.map((g,i)=>dv(g.receitaLiquida,Im[i].v)),backgroundColor:'#5a6b22',borderRadius:6,maxBarThickness:30},
-      {label:'Custo operacional / viagem',data:meses.map((g,i)=>dv(g.custoOperTotal,Im[i].v)),backgroundColor:'#8a8d88',borderRadius:6,maxBarThickness:30},
-      {label:'Resultado / viagem',data:meses.map((g,i)=>dv(g.resultadoLiquido,Im[i].v)),backgroundColor:C.lime,borderRadius:6,maxBarThickness:30}]},
-    options:{responsive:true,maintainAspectRatio:true,plugins:{legend:leg,tooltip:{...tip,callbacks:{label:c=>' '+c.dataset.label+': '+BRL.format(c.parsed.y)}}},scales:{x:sx,y:sy(v=>'R$ '+v.toLocaleString('pt-BR'))}}});
+  const kfmt=v=>'R$ '+(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:0})+' mil';
+  const yMax=(arr,f)=>tetoRedondo(Math.max(...arr.filter(x=>x!=null&&isFinite(x)))*(f||1.22));
+  const tipR=c=>' '+c.dataset.label+': '+BRL.format(c.parsed.y);
+
+  const res=Mv.map(g=>g.resultadoLiquido), marg=Iv.map(I=>I.margemEbitda*100);
+  charts.compLiq=new Chart($('chCompLiq'),{type:'bar',plugins:[PLUGIN_ROTULOS],data:{labels:hdrs,datasets:[
+      {label:'Resultado da operação',data:res,backgroundColor:res.map(v=>v<0?COR.resNeg:COR.res),borderRadius:6,maxBarThickness:70,yAxisID:'y',order:2,rotulo:{fmt:fR0}},
+      {label:'Margem EBITDA',type:'line',data:marg,borderColor:COR.linha,backgroundColor:COR.linha,pointRadius:4,borderWidth:2,yAxisID:'y1',order:1,rotulo:{fmt:v=>fNUM(v,1)+'%'}}]},
+    options:optsGrafico({scales:{x:optsGrafico().scales.x,y:{...optsGrafico().scales.y,min:0,max:yMax(res,1.55),ticks:{...optsGrafico().scales.y.ticks,callback:kfmt}},
+      y1:{position:'right',display:false,min:Math.min(0,...marg)-Math.max(...marg)*1.1,max:Math.max(...marg)*1.18}},
+      plugins:{...optsGrafico().plugins,tooltip:{...optsGrafico().plugins.tooltip,callbacks:{label:c=>c.dataset.yAxisID==='y1'?` Margem EBITDA: ${fNUM(c.parsed.y,1)}%`:tipR(c)}}}})});
+
+  const gnlImp=Mv.map(g=>g.combustivelGNL+g.impostosReceita);
+  charts.compFatCusto=new Chart($('chCompFatCusto'),{type:'bar',plugins:[PLUGIN_ROTULOS],data:{labels:hdrs,datasets:[
+      {label:'Faturamento bruto',data:Mv.map(g=>g.fatTotal),backgroundColor:COR.fat,borderRadius:6,maxBarThickness:56,stack:'f',rotulo:{fmt:fR0}},
+      {label:'GNL + impostos',data:gnlImp,backgroundColor:COR.ocre,maxBarThickness:56,stack:'c',rotulo:{fmt:fR0,modo:'dentro',tam:10.5}},
+      {label:'Custos fixos',data:Mv.map(g=>g.custoFixoTotal),backgroundColor:COR.cinza,maxBarThickness:56,stack:'c',rotulo:{fmt:fR0,modo:'dentro',tam:10.5}},
+      {label:'Custos variáveis',data:Mv.map(g=>g.custoVariavelTotal),backgroundColor:COR.cinzaClaro,borderRadius:{topLeft:6,topRight:6},maxBarThickness:56,stack:'c',rotulo:{fmt:fR0,modo:'dentro',tam:10.5},rotuloTotal:v=>'custo '+fR0(v)}]},
+    options:optsGrafico({scales:{x:{...optsGrafico().scales.x,stacked:true},y:{...optsGrafico().scales.y,stacked:true,min:0,max:yMax(Mv.map(g=>g.fatTotal)),ticks:{...optsGrafico().scales.y.ticks,callback:kfmt}}},
+      plugins:{...optsGrafico().plugins,tooltip:{...optsGrafico().plugins.tooltip,callbacks:{label:tipR}}}})});
+
+  const vg=Iv.map(I=>I.v), pe=Iv.map(I=>I.pe);
+  charts.compPE=new Chart($('chCompPE'),{type:'bar',plugins:[PLUGIN_ROTULOS],data:{labels:hdrs,datasets:[
+      {label:'Viagens realizadas',data:vg,backgroundColor:Iv.map(I=>I.pe!=null&&I.v<I.pe*1.25?COR.alerta:COR.fat),borderRadius:6,maxBarThickness:70,order:2,rotulo:{fmt:v=>fNUM(v,0)+' viagens'}},
+      {label:'Ponto de equilíbrio',type:'line',data:pe,borderColor:COR.pe,backgroundColor:COR.pe,borderDash:[6,4],pointRadius:4,borderWidth:2,order:1,rotulo:{fmt:v=>'equilíbrio '+fNUM(v,1),cor:COR.pe}}]},
+    options:optsGrafico({scales:{x:optsGrafico().scales.x,y:{...optsGrafico().scales.y,min:0,max:yMax(vg)}},
+      plugins:{...optsGrafico().plugins,tooltip:{...optsGrafico().plugins.tooltip,callbacks:{label:c=>' '+c.dataset.label+': '+fNUM(c.parsed.y,1)+' viagens'}}}})});
+
+  const rlv=Mv.map((g,i)=>dv(g.receitaLiquida,Iv[i].v)), cov=Mv.map((g,i)=>dv(g.custoOperTotal,Iv[i].v)), rsv=Mv.map((g,i)=>dv(g.resultadoLiquido,Iv[i].v));
+  charts.compUnid=new Chart($('chCompUnid'),{type:'bar',plugins:[PLUGIN_ROTULOS],data:{labels:hdrs,datasets:[
+      {label:'Receita líquida / viagem',data:rlv,backgroundColor:COR.fat,borderRadius:6,maxBarThickness:40,rotulo:{fmt:fR0,tam:10.5}},
+      {label:'Custo operacional / viagem',data:cov,backgroundColor:COR.custo,borderRadius:6,maxBarThickness:40,rotulo:{fmt:fR0,tam:10.5}},
+      {label:'Resultado / viagem',data:rsv,backgroundColor:COR.res,borderRadius:6,maxBarThickness:40,rotulo:{fmt:fR0,tam:10.5}}]},
+    options:optsGrafico({scales:{x:optsGrafico().scales.x,y:{...optsGrafico().scales.y,min:0,max:yMax(rlv),ticks:{...optsGrafico().scales.y.ticks,callback:v=>'R$ '+v.toLocaleString('pt-BR')}}},
+      plugins:{...optsGrafico().plugins,tooltip:{...optsGrafico().plugins.tooltip,callbacks:{label:tipR}}}})});
+
+}
+
+
+/* ======================= RESULTADOS GERENCIAIS ONLINE =======================
+   Além da aba Compilado, o painel lê a aba "Resultados Gerenciais" da mesma
+   planilha (DRE, indicadores, tempos e requisição PetroRec). As linhas são
+   achadas pelo NOME (coluna A), então inserir linhas não quebra a leitura.
+   Cada mês só é aceito se a DRE fechar (receita, impostos, custos, EBITDA e
+   resultado); se não fechar, o painel mantém os valores embutidos. */
+const ROTULOS_RG = [
+  ['faturamento total','fatTotal'],['combustivel gnl','combustivelGNL'],['receita bruta','receitaBruta'],['impostos sobre receita','impostosReceita'],
+  ['receita liquida','receitaLiquida'],['motoristas','custoMotoristas'],['caminhao locacao','custoCaminhaoLoc'],['carro locacao','custoCarroLoc'],
+  ['prestacao tanque','custoTanque'],['rastreamento','custoRastreamento'],['administracao','custoAdministracao'],['total custos fixos','custoFixoTotal'],
+  ['combustivel deslocamento','custoCombDeslocamento'],['seguro','custoSeguro'],['rc v','seguroRcv'],['rc dc','seguroRcdc'],['rctr c','seguroRctrc'],
+  ['manutencao','custoManutencao'],['premiacao','custoPremiacao'],['outros','custoOutros'],['total custos variaveis','custoVariavelTotal'],
+  ['custo operacional total','custoOperTotal'],['ebitda operacional','ebitda'],['depreciacao','depreciacao'],['resultado operacional','resultadoOper'],
+  ['juros','juros'],['resultado liquido filial','resultadoLiquido'],['resultado liquido por caminhao','resultadoPorCaminhao'],
+  ['quantidade de caminhao','qtdCaminhao'],['viagens realizadas','viagensFaturadas'],['volume transportado','volumePetroleo'],['km rodados','kmRodados'],
+  ['tempo medio ciclo','tempoCiclo'],['consumo total gnl','consumoGnlKg'],['requisicao petrorec','requisicoesPetro']];
+const ROTULOS_TEMPO = [['aguardando abastecimento','aguardAbast'],['em abastecimento','abastecimento'],['aguardando carregamento','aguardCarreg'],
+  ['em carregamento','carregamento'],['viagem ida','viagemIda'],['aguardando descarga','aguardDescarga'],['em descarga','descarga'],['viagem volta','viagemVolta'],
+  ['almoco','almoco'],['problemas mecanicos','mecanico'],['ocorrencias petrorec','petro'],['outras parali','outras'],
+  ['emissao de nf','emissaoNFe'],['emissao nf','emissaoNFe'],['emissao de ct','emissaoCTe'],['emissao ct','emissaoCTe']];
+const NOMES_MES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const normRot = t => String(t==null?'':t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+function minutosCel(c){
+  if(!c)return {m:null};
+  const v=c.v, f=c.f;
+  if(Array.isArray(v))return {m:(v[0]||0)*60+(v[1]||0)+(v[2]||0)/60};              // timeofday [h,m,s]
+  if(typeof v==='number')return {m:v*1440};                                          // fração de dia
+  if(typeof v==='string'&&/^Date\(/.test(v)){const n=v.match(/-?\d+/g).map(Number);
+    return {m:(new Date(n[0],n[1],n[2],n[3]||0,n[4]||0,n[5]||0)-new Date(1899,11,30))/60000};}
+  const s=String(f!=null?f:(v!=null?v:'')).trim();
+  if(!s)return {m:null};
+  const mm=s.match(/^(\d{1,3}):(\d{2})(?::(\d{2}))?$/);
+  return mm?{m:(+mm[1])*60+(+mm[2])+(+(mm[3]||0))/60}:{m:null,inv:s};
+}
+function interpretaGerencial(table){
+  const cols=table.cols.map(c=>String(c.label||'').trim());
+  const linhas=(table.rows||[]).map(r=>r.c||[]);
+  const achar=lista=>{const pos={};linhas.forEach((c,i)=>{const rot=normRot(c[0]&&(c[0].v!=null?c[0].v:c[0].f));if(!rot)return;
+    for(const [pref,campo] of lista){if(rot.startsWith(pref)){if(pos[campo]==null)pos[campo]=i;break;}}});return pos;};
+  const P=achar(ROTULOS_RG), PT=achar(ROTULOS_TEMPO);
+  const meses={},tempos={},avisos=[];
+  cols.forEach((lab,ci)=>{
+    const mt=lab.match(/^(\d{1,2})\s*\/\s*(\d{2})$/);if(!mt)return;
+    const k=`20${mt[2]}-${String(+mt[1]).padStart(2,'0')}`;
+    const num=campo=>{const i=P[campo];if(i==null)return null;const c=linhas[i][ci];return c&&typeof c.v==='number'?c.v:null;};
+    if(num('fatTotal')==null)return;                                                   // mês ainda vazio
+    const g={periodo:`${NOMES_MES[+mt[1]-1]}/${mt[2]}`,anoMes:k,obs:{}};
+    ROTULOS_RG.forEach(([,campo])=>{
+      if(campo==='tempoCiclo'){const i=P[campo];const r=i==null?{m:null}:minutosCel(linhas[i][ci]);g.tempoCiclo=r.m==null?null:fmtMin(r.m);return;}
+      let v=num(campo);if(v==null)v=0;
+      if(campo==='impostosReceita')v=Math.abs(v);
+      if(campo==='qtdCaminhao'||campo==='viagensFaturadas'||campo==='requisicoesPetro')v=Math.round(v);
+      g[campo]=v;
+      const o=P[campo]!=null?linhas[P[campo]][ci+1]:null;
+      if(o&&typeof o.v==='string'&&o.v.trim())g.obs[campo]=o.v.trim();
+    });
+    if(P.requisicoesPetro==null)delete g.requisicoesPetro;
+    const ok=(a,b)=>Math.abs(a-b)<=0.05;
+    const fx=g.custoMotoristas+g.custoCaminhaoLoc+g.custoCarroLoc+g.custoTanque+g.custoRastreamento+g.custoAdministracao;
+    const vr=g.custoCombDeslocamento+g.custoSeguro+g.custoManutencao+g.custoPremiacao+g.custoOutros;
+    const fecha=ok(g.fatTotal-g.combustivelGNL,g.receitaBruta)&&ok(g.receitaBruta-g.impostosReceita,g.receitaLiquida)&&ok(fx,g.custoFixoTotal)
+      &&ok(vr,g.custoVariavelTotal)&&ok(g.receitaLiquida-g.custoOperTotal,g.ebitda)&&ok(g.ebitda-g.depreciacao-g.juros,g.resultadoLiquido)&&g.viagensFaturadas>0;
+    if(!fecha){avisos.push(`${g.periodo}: DRE não fecha na leitura online — mantidos os valores do arquivo`);return;}
+    meses[k]=g;
+    const t={},inv={};
+    ROTULOS_TEMPO.forEach(([,campo])=>{const i=PT[campo];if(i==null||t[campo]!=null)return;const r=minutosCel(linhas[i][ci]);
+      if(r.m!=null)t[campo]=Math.round(r.m*100)/100;else if(r.inv)inv[campo]=r.inv;});
+    if(Object.keys(t).length||Object.keys(inv).length){t.viagens=g.viagensFaturadas;if(Object.keys(inv).length)t.invalidos=inv;tempos[k]=t;}
+  });
+  return {meses,tempos,avisos};
+}
+function aplicarGerencialOnline(table,silencioso){
+  const R=interpretaGerencial(table), ks=Object.keys(R.meses);
+  if(!ks.length)throw new Error('nenhum mês reconhecido na aba Resultados Gerenciais');
+  ks.forEach(k=>{GERENCIAL_MESES[k]=R.meses[k];});
+  Object.keys(R.tempos).forEach(k=>{TEMPOS_PLANILHA[k]=R.tempos[k];});
+  ks.forEach(k=>{if(!R.tempos[k])delete TEMPOS_PLANILHA[k];});
+  atualizarMesAberto();
+  GERENCIAL_ONLINE={quando:new Date(),meses:ks.length,avisos:R.avisos};
+  render();
+  if(R.avisos.length)toast(R.avisos.join(' · '),true);
+  else if(!silencioso)toast(`Resultados gerenciais atualizados: ${ks.length} meses`);
+}
+let GERENCIAL_ONLINE=null;
+function carregarGerencialGviz(silencioso){
+  const id=CONFIG.SHEET_ID; if(!id||!CONFIG.RG_SHEET_NOME&&!CONFIG.RG_SHEET_GID)return;
+  const cb='__gvizrg_'+Date.now();
+  const s=document.createElement('script');
+  let done=false;
+  const limpar=()=>{try{delete window[cb];}catch(e){window[cb]=undefined;}if(s.parentNode)s.remove();};
+  const timer=setTimeout(()=>{if(done)return;done=true;limpar();},20000);
+  window[cb]=function(resp){
+    if(done)return;done=true;clearTimeout(timer);limpar();
+    try{const t=resp&&resp.table;if(!t||!t.cols)throw new Error('resposta inesperada');aplicarGerencialOnline(t,silencioso);}
+    catch(err){if(!silencioso)toast('Resultados gerenciais: '+err.message,true);}
+  };
+  s.onerror=()=>{if(done)return;done=true;clearTimeout(timer);limpar();};
+  s.src='https://docs.google.com/spreadsheets/d/'+id+'/gviz/tq?tqx=responseHandler:'+cb+'&headers=1&_='+Date.now()
+        +(CONFIG.RG_SHEET_GID?('&gid='+CONFIG.RG_SHEET_GID):('&sheet='+encodeURIComponent(CONFIG.RG_SHEET_NOME)));
+  document.head.appendChild(s);
+}
+
+/* ======================= GRÁFICOS: paleta sóbria + valores nas colunas ======================= */
+const COR = { fat:'#5d7c99', custo:'#9a6b5f', res:'#6f8f5e', resNeg:'#a85d5d', linha:'#c9b37a', cinza:'#7d8288', cinzaClaro:'#a3a8ad',
+  ocre:'#8a7a5c', alerta:'#b8925a', pe:'#b07a6e', texto:'#e6e8e3', textoSuave:'#a9ada6', grade:'#1f221f' };
+const fR0 = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+function tetoRedondo(v){if(!(v>0))return 1;const p=Math.pow(10,Math.floor(Math.log10(v)));for(const f of [1,1.2,1.5,2,2.5,3,4,5,6,8,10])if(f*p>=v)return f*p;return 10*p;}
+/* Desenha o valor de cada barra/ponto. Configure por dataset: rotulo:{fmt, modo:'vertical'|'topo'|'dentro', cor} */
+const PLUGIN_ROTULOS = { id:'rotulosValor', afterDatasetsDraw(chart){
+  const ctx=chart.ctx; ctx.save();
+  chart.data.datasets.forEach((ds,di)=>{
+    const meta=chart.getDatasetMeta(di); if(!ds.rotulo||meta.hidden||!chart.isDatasetVisible(di))return;
+    const R=ds.rotulo;
+    meta.data.forEach((el,i)=>{
+      const v=ds.data[i]; if(v==null||!isFinite(v)||(R.pularZero&&!v))return;
+      const txt=R.fmt(v,i); if(!txt)return;
+      ctx.font=`700 ${R.tam||11}px Manrope, Arial, sans-serif`;
+      const w=ctx.measureText(txt).width;
+      const escreve=(x,y,cor,semContorno)=>{if(!semContorno){ctx.lineWidth=3;ctx.lineJoin='round';ctx.strokeStyle='rgba(12,14,12,.85)';ctx.strokeText(txt,x,y);}ctx.fillStyle=cor;ctx.fillText(txt,x,y);};
+      if(meta.type==='line'){ctx.textAlign='center';ctx.textBaseline='bottom';escreve(el.x,el.y-8,R.cor||COR.linha);return;}
+      const p=el.getProps(['x','y','base','width'],true), alt=Math.abs(p.base-p.y), topo=Math.min(p.y,p.base);
+      if(R.modo==='vertical'){
+        ctx.save();ctx.translate(p.x,0);ctx.rotate(-Math.PI/2);ctx.textBaseline='middle';
+        if(alt>=w+12){ctx.textAlign='right';escreve(-(topo+7),0,'#f4f5f1',true);}
+        else{ctx.textAlign='left';escreve(-(topo-6),0,R.cor||COR.texto);}
+        ctx.restore();return;
+      }
+      if(R.modo==='dentro'){ if(alt<15||w>p.width+18)return; ctx.textAlign='center';ctx.textBaseline='middle';escreve(p.x,topo+alt/2,'#f4f5f1',true);return;}
+      ctx.textAlign='center';ctx.textBaseline='bottom';escreve(p.x,topo-5,R.cor||COR.texto);
+    });
+    if(ds.rotuloTotal){const pilha=chart.data.datasets.filter((d,j)=>d.stack===ds.stack&&chart.isDatasetVisible(j));
+      meta.data.forEach((el,i)=>{const tot=pilha.reduce((t,d)=>t+(d.data[i]||0),0);const p=el.getProps(['x','y'],true);
+        ctx.font='700 11px Manrope, Arial, sans-serif';ctx.textAlign='center';ctx.textBaseline='bottom';
+        const txt=ds.rotuloTotal(tot);ctx.lineWidth=3;ctx.lineJoin='round';ctx.strokeStyle='rgba(12,14,12,.85)';ctx.strokeText(txt,p.x,p.y-5);ctx.fillStyle=COR.texto;ctx.fillText(txt,p.x,p.y-5);});}
+  });
+  ctx.restore();
+}};
+function optsGrafico(extra){
+  const base={responsive:true,maintainAspectRatio:false,layout:{padding:{top:26,right:6,left:2}},
+    plugins:{legend:{display:true,position:'top',align:'end',labels:{color:COR.textoSuave,usePointStyle:true,boxHeight:8,font:{family:'Manrope',weight:'600',size:11.5}}},
+      tooltip:{backgroundColor:'#1a1d18',borderColor:'#2c302b',borderWidth:1,titleColor:'#fff',bodyColor:COR.textoSuave,padding:10}},
+    scales:{x:{grid:{display:false},ticks:{color:'#e6e8e3',font:{family:'Archivo',weight:'700',size:12}}},
+      y:{grid:{color:COR.grade},border:{display:false},ticks:{color:'#8b8f88',font:{family:'Manrope',size:10.5}}}}};
+  return Object.assign(base,extra||{});
+}
+
+/* ======================= 1º GRÁFICO DO COMPARATIVO (histórico completo) ======================= */
+function renderTracao(){
+  const box=$('tracao'); if(!box)return;
+  const ks=Object.keys(GERENCIAL_MESES).sort().filter(k=>!GERENCIAL_MESES[k].aberto);
+  if(!ks.length){box.innerHTML='<div class="empty">Nenhum mês fechado.</div>';return;}
+  const M=ks.map(k=>GERENCIAL_MESES[k]);
+  const custoTot=g=>(g.combustivelGNL||0)+(g.impostosReceita||0)+(g.custoOperTotal||0);
+  const rpv=g=>dv(g.resultadoLiquido,g.viagensFaturadas);
+  const curto=g=>{const [n,a]=g.periodo.split('/');return n.slice(0,3)+'/'+a;};
+  const ult=M[M.length-1], pen=M[M.length-2];
+  const linhas=[['Faturamento bruto',g=>g.fatTotal,fBRL,false],['Custo total',custoTot,fBRL,true],['Resultado líquido',g=>g.resultadoLiquido,fBRL,false],
+    ['Resultado médio por viagem',rpv,fBRL,false],['Viagens',g=>g.viagensFaturadas,v=>fNUM(v,0),false],['Margem s/ faturamento líquido',g=>dv(g.resultadoLiquido,g.receitaLiquida),v=>fPct(v),false]];
+  const varia=(fn,menor)=>{if(!pen)return '—';const a=fn(ult),b=fn(pen);if(b==null||!b)return '—';const d=(a-b)/Math.abs(b)*100;const bom=menor?d<=0:d>=0;
+    return `<span style="color:${bom?'#8fb07a':'#c98a80'};font-weight:800">${d>0?'▲ +':d<0?'▼ ':''}${NUM.format(d)}%</span>`;};
+  box.innerHTML=`
+    <div class="trac-hd"><div><div class="trac-eyebrow">Comparação mensal · meses fechados</div><div class="trac-title">Faturamento, custo total e resultado líquido</div></div>
+      <div class="trac-chip">${curto(M[0])} a ${curto(ult)}</div></div>
+    <div class="trac-chart"><canvas id="chTracao"></canvas></div>
+    <div class="trac-tbl-wrap"><table class="trac-tbl">
+      <thead><tr><th>Indicador</th>${M.map(g=>`<th>${curto(g).toUpperCase()}</th>`).join('')}<th>Variação</th></tr></thead>
+      <tbody>${linhas.map(([l,fn,f,menor])=>`<tr><td>${l}</td>${M.map(g=>`<td>${f(fn(g))}</td>`).join('')}<td class="var">${varia(fn,menor)}</td></tr>`).join('')}</tbody>
+    </table></div>
+    <div class="trac-foot">Custo total = GNL + PIS/COFINS + custos fixos e variáveis (faturamento − custo total = resultado líquido, antes do IR/CSLL) · <b>Variação</b> compara ${curto(ult)} com ${pen?curto(pen):'—'}</div>`;
+  if(typeof Chart==='undefined')return;
+  if(charts.tracao)charts.tracao.destroy();
+  const vR=M.map(rpv), mx=Math.max(...M.map(g=>g.fatTotal)), vmax=Math.max(...vR), vmin=Math.min(...vR);
+  const y1max=vmax*1.06, y1min=y1max-(y1max-Math.min(vmin*0.97,vmax*0.6))/0.26;   // linha fica na faixa de cima, sem cobrir as barras
+  charts.tracao=new Chart($('chTracao'),{type:'bar',plugins:[PLUGIN_ROTULOS],
+    data:{labels:M.map(g=>[curto(g),`${g.viagensFaturadas} viagens`]),datasets:[
+      {label:'Faturamento bruto',data:M.map(g=>g.fatTotal),backgroundColor:COR.fat,borderRadius:5,maxBarThickness:46,yAxisID:'y',order:2,rotulo:{fmt:fR0,modo:'vertical',tam:10.5}},
+      {label:'Custo total',data:M.map(custoTot),backgroundColor:COR.custo,borderRadius:5,maxBarThickness:46,yAxisID:'y',order:2,rotulo:{fmt:fR0,modo:'vertical',tam:10.5}},
+      {label:'Resultado líquido',data:M.map(g=>g.resultadoLiquido),backgroundColor:M.map(g=>g.resultadoLiquido<0?COR.resNeg:COR.res),borderRadius:5,maxBarThickness:46,yAxisID:'y',order:2,rotulo:{fmt:fR0,modo:'vertical',tam:10.5}},
+      {label:'Resultado médio por viagem',type:'line',data:vR,borderColor:COR.linha,backgroundColor:COR.linha,pointRadius:4,pointHoverRadius:6,borderWidth:2,tension:.25,yAxisID:'y1',order:1,
+        rotulo:{fmt:v=>fR0(v)+'/viagem',tam:11}}]},
+    options:optsGrafico({scales:{
+      x:{grid:{display:false},ticks:{color:'#e6e8e3',font:{family:'Archivo',weight:'700',size:12.5}}},
+      y:{min:0,max:tetoRedondo(mx*1.42),grid:{color:COR.grade},border:{display:false},ticks:{color:'#8b8f88',font:{size:10.5},callback:v=>'R$ '+(v/1000).toLocaleString('pt-BR')+' mil'}},
+      y1:{position:'right',display:false,min:y1min,max:y1max}},
+      plugins:{legend:{display:true,position:'top',align:'start',labels:{color:COR.textoSuave,usePointStyle:true,boxHeight:8,font:{family:'Manrope',weight:'600',size:12}}},
+        tooltip:{backgroundColor:'#1a1d18',borderColor:'#2c302b',borderWidth:1,padding:10,callbacks:{title:c=>c[0].label.replace(',',' · '),label:c=>' '+c.dataset.label+': '+BRL.format(c.parsed.y)}}}})});
 }
 
 /* ============ CHARTS ============ */
@@ -2794,6 +2935,7 @@ function aplicarRemoto(rows,silencioso,origem){
 
 /* Dispatcher: usa JSONP (sem CORS) quando há SHEET_ID; senão, fetch direto. */
 function carregarRemoto(silencioso){
+  carregarGerencialGviz(silencioso);            // DRE / tempos / requisições (aba Resultados Gerenciais)
   if(CONFIG.SHEET_ID){
     setStatus('Atualizando…');
     carregarGviz(silencioso, ()=>{                 // se o JSONP falhar, tenta o CSV
