@@ -2591,6 +2591,8 @@ function optsGrafico(extra){
 }
 
 /* ======================= 1º GRÁFICO DO COMPARATIVO (histórico completo) ======================= */
+/* Cores deste gráfico: [cor da coluna, cor do valor escrito acima dela]. */
+const COR_TRACAO = { fat:['#b7d632','#d3ea7a'], custo:['#5c6158','#a9ada5'], res:['#2f9e6a','#7fd3a6'], linha:['#e6b53d','#f2cc66'] };
 function renderTracao(){
   const box=$('tracao'); if(!box)return;
   const ks=Object.keys(GERENCIAL_MESES).sort().filter(k=>!GERENCIAL_MESES[k].aberto);
@@ -2619,12 +2621,12 @@ function renderTracao(){
   const rot={modo:'inclinado',tam:11};
   charts.tracao=new Chart($('chTracao'),{type:'bar',plugins:[PLUGIN_ROTULOS,PLUGIN_LEGENDA_ESPACO],
     data:{labels:M.map(g=>[curto(g),`${g.viagensFaturadas} viagens`]),datasets:[
-      {label:'Faturamento bruto',data:M.map(g=>g.fatTotal),backgroundColor:COR.fat,borderRadius:5,maxBarThickness:46,yAxisID:'y',rotulo:{...rot,fmt:fR0,cor:'#93c1ec'}},
-      {label:'Custo total',data:M.map(custoTot),backgroundColor:COR.custo,borderRadius:5,maxBarThickness:46,yAxisID:'y',rotulo:{...rot,fmt:fR0,cor:'#f3a592'}},
-      {label:'Resultado líquido',data:M.map(g=>g.resultadoLiquido),backgroundColor:M.map(g=>g.resultadoLiquido<0?COR.resNeg:COR.res),borderRadius:5,maxBarThickness:46,yAxisID:'y',
-        rotulo:{...rot,fmt:fR0,cor:'#9edb8c'}},
-      {label:'Resultado médio por viagem',type:'line',data:vR,yAxisID:'y1',borderColor:COR.linha,backgroundColor:COR.linha,pointRadius:4.5,pointHoverRadius:6,borderWidth:2.5,tension:.25,
-        rotulo:{fmt:v=>fR0(v)+'/viagem',tam:11,cor:'#f2cc66'}}]},
+      {label:'Faturamento bruto',data:M.map(g=>g.fatTotal),backgroundColor:COR_TRACAO.fat[0],borderRadius:5,maxBarThickness:46,yAxisID:'y',rotulo:{...rot,fmt:fR0,cor:COR_TRACAO.fat[1]}},
+      {label:'Custo total',data:M.map(custoTot),backgroundColor:COR_TRACAO.custo[0],borderRadius:5,maxBarThickness:46,yAxisID:'y',rotulo:{...rot,fmt:fR0,cor:COR_TRACAO.custo[1]}},
+      {label:'Resultado líquido',data:M.map(g=>g.resultadoLiquido),backgroundColor:M.map(g=>g.resultadoLiquido<0?COR.resNeg:COR_TRACAO.res[0]),borderRadius:5,maxBarThickness:46,yAxisID:'y',
+        rotulo:{...rot,fmt:fR0,cor:COR_TRACAO.res[1]}},
+      {label:'Resultado médio por viagem',type:'line',data:vR,yAxisID:'y1',borderColor:COR_TRACAO.linha[0],backgroundColor:COR_TRACAO.linha[0],pointRadius:4.5,pointHoverRadius:6,borderWidth:2.5,tension:.25,
+        rotulo:{fmt:v=>fR0(v)+'/viagem',tam:11,cor:COR_TRACAO.linha[1]}}]},
     options:optsGrafico({layout:{padding:{top:0,right:70,left:2}},scales:{
       x:{grid:{display:false},ticks:{color:'#e6e8e3',font:{family:'Archivo',weight:'700',size:12}}},
       y1:{stack:'faixas',stackWeight:1,offset:true,min:Math.max(0,Math.floor(Math.min(...vR.filter(x=>x!=null))*0.5/100)*100),max:vmax*1.3,grid:{color:COR.grade},border:{display:false},
